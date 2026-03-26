@@ -1,0 +1,383 @@
+const services = [
+  {
+    title: "Video Editing & Animation",
+    desc: "Professional editing, clean cuts, transitions, sound sync, motion graphics, and polished finishing for business and brand videos.",
+  },
+  {
+    title: "Graphics Design",
+    desc: "Premium flyers, posters, social media designs, business visuals, and branded creative assets designed to attract attention.",
+  },
+  {
+    title: "3D Logo Design",
+    desc: "Stylish 3D logo concepts and polished brand mark presentations that give your business a stronger visual identity.",
+  },
+  {
+    title: "Product Video Editing",
+    desc: "Elegant product-focused edits crafted to make your items look desirable, professional, and market-ready.",
+  },
+  {
+    title: "Promotional Videos",
+    desc: "Attention-grabbing promotional content created to showcase your offers, products, services, or events beautifully.",
+  },
+  {
+    title: "Motion Video Adverts",
+    desc: "Creative motion adverts with strong visual appeal, smooth animation, and persuasive presentation for marketing campaigns.",
+  },
+  {
+    title: "Content Creation",
+    desc: "Branded visual content built for social media, marketing, and business growth with a modern premium style.",
+  },
+  {
+    title: "Visual Storytelling",
+    desc: "Purposeful storytelling through visuals that connect with your audience and communicate your message clearly.",
+  },
+  {
+    title: "Advert Video",
+    desc: "Polished advert videos that make your brand, school, product, or business look attractive and professional.",
+  },
+];
+
+const portfolio = [
+  {
+    title: "Luxury Brand Promo",
+    category: "Video Editing",
+    image: "/mnt/data/21433dd4-a407-42a8-a81a-b0015e50f507.png",
+    desc: "Elegant promotional visuals and cinematic edits crafted to help premium brands stand out across digital platforms.",
+  },
+  {
+    title: "Admission Campaign Flyer",
+    category: "Graphics Design",
+    image: "/mnt/data/ChatGPT Image Mar 8, 2026, 05_55_53 PM.png",
+    desc: "A polished academic campaign flyer showing strong hierarchy, clean typography, and attention-grabbing promotional layout design.",
+  },
+  {
+    title: "Product Visual Storytelling",
+    category: "Product Video Editing",
+    image: "/mnt/data/21433dd4-a407-42a8-a81a-b0015e50f507.png",
+    desc: "Clean, stylish product edits that blend beauty, clarity, and persuasive storytelling for social media and business marketing.",
+  },
+  {
+    title: "Motion Advert Showcase",
+    category: "Motion Adverts",
+    image: "/mnt/data/21433dd4-a407-42a8-a81a-b0015e50f507.png",
+    desc: "Animated advert concepts made to create excitement and improve digital brand visibility.",
+  },
+  {
+    title: "Business Identity Design",
+    category: "Branding",
+    image: "/mnt/data/21433dd4-a407-42a8-a81a-b0015e50f507.png",
+    desc: "Visual identity concepts that help businesses look modern, organized, and memorable.",
+  },
+  {
+    title: "Social Media Promo Set",
+    category: "Content Creation",
+    image: "/mnt/data/ChatGPT Image Mar 8, 2026, 05_55_53 PM.png",
+    desc: "A coordinated set of social visuals and short-form content for online promotions and campaigns.",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Business Brand Client",
+    text: "TPEC transformed our brand presentation beautifully. The visuals looked premium, polished, and professionally done.",
+  },
+  {
+    name: "Entrepreneur",
+    text: "Everything felt luxurious and well designed. From the flyer to the video content, the final result exceeded expectations.",
+  },
+  {
+    name: "Creative Business Owner",
+    text: "Very professional, creative, and detail-oriented. The content gave my business a stronger and more attractive image online.",
+  },
+];
+
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "services", label: "Services" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+
+function SectionTitle({ eyebrow, title, text }) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <div className="text-sm font-black uppercase tracking-[0.32em] text-[#7c2d92]">{eyebrow}</div>
+      <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">{title}</h2>
+      {text ? <p className="mt-4 text-lg text-slate-600">{text}</p> : null}
+    </div>
+  );
+}
+
+function Navbar() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/60 bg-white/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        <a href="#home" className="block">
+          <div className="text-3xl font-black tracking-tight text-[#7c2d92]">TPEC</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.35em] text-slate-500">
+            The Precious Elite Creation
+          </div>
+        </a>
+
+        <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
+          {navItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="transition hover:text-[#7c2d92]">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href="#contact"
+          className="rounded-2xl bg-gradient-to-r from-[#7c2d92] via-[#db2777] to-[#b45309] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-pink-200 transition hover:-translate-y-0.5"
+        >
+          Get Started
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function HeroSection() {
+  return (
+    <section id="home" className="relative overflow-hidden bg-gradient-to-br from-[#fff7fb] via-[#fffaf5] to-[#f7ecff]">
+      <div className="absolute inset-0 opacity-70">
+        <div className="absolute -top-24 left-0 h-96 w-96 rounded-full bg-pink-200 blur-3xl" />
+        <div className="absolute top-10 right-0 h-[28rem] w-[28rem] rounded-full bg-amber-100 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-fuchsia-100 blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:px-10 lg:py-24">
+        <div>
+          <div className="mb-5 inline-flex rounded-full border border-amber-200 bg-white/80 px-5 py-2 text-sm font-semibold text-[#9a3412] shadow-sm backdrop-blur">
+            Premium Creative Media Services for Modern Brands
+          </div>
+          <h1 className="max-w-2xl text-5xl font-black leading-tight tracking-tight text-slate-900 md:text-6xl xl:text-7xl">
+            Luxury Visual Content for <span className="bg-gradient-to-r from-[#7c2d92] via-[#db2777] to-[#b45309] bg-clip-text text-transparent">Businesses That Want to Stand Out</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+            TPEC helps businesses, brands, and entrepreneurs grow with elegant visuals, polished video editing, creative design, and premium digital content that captures attention.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href="#contact"
+              className="rounded-2xl bg-gradient-to-r from-[#7c2d92] via-[#db2777] to-[#b45309] px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-pink-200 transition hover:-translate-y-0.5"
+            >
+              Work With Us
+            </a>
+            <a
+              href="#services"
+              className="rounded-2xl border border-amber-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-800 transition hover:-translate-y-0.5 hover:border-[#db2777] hover:text-[#7c2d92]"
+            >
+              View Services
+            </a>
+          </div>
+
+          <div className="mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3">
+            {[
+              "Luxury Brand Style",
+              "Professional Visuals",
+              "Business Growth Focus",
+            ].map((item) => (
+              <div key={item} className="rounded-2xl border border-white/80 bg-white/90 p-4 text-center shadow-md backdrop-blur">
+                <div className="text-sm font-bold text-slate-700">{item}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative">
+          <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-r from-pink-200/40 via-amber-100/30 to-fuchsia-200/40 blur-2xl" />
+          <div className="relative mx-auto max-w-lg rounded-[2.3rem] border border-white/80 bg-white/75 p-4 shadow-[0_30px_80px_rgba(170,80,160,0.18)] backdrop-blur-xl">
+            <div className="overflow-hidden rounded-[2rem] border border-[#f5d0fe] bg-gradient-to-br from-[#fff4fb] via-[#fffaf7] to-[#fff1f2] p-5">
+              <div className="rounded-[1.7rem] border border-white bg-white/90 p-5 shadow-sm">
+                <div className="overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#fdf2f8] via-[#fef7ed] to-[#f3e8ff] p-5">
+                  <img
+                    src="/mnt/data/20260308_154534.png"
+                    alt="TPEC brand portrait"
+                    className="mx-auto h-[420px] w-full rounded-[1.4rem] object-cover object-center shadow-xl"
+                  />
+                </div>
+                <div className="mt-5 rounded-[1.5rem] bg-gradient-to-r from-[#7c2d92] via-[#db2777] to-[#b45309] p-[1px]">
+                  <div className="rounded-[1.45rem] bg-white px-5 py-4">
+                    <div className="text-sm font-bold uppercase tracking-[0.25em] text-slate-500">TPEC</div>
+                    <div className="mt-2 text-2xl font-black text-slate-900">Professional Creative Services</div>
+                    <div className="mt-2 text-sm leading-7 text-slate-600">
+                      Elegant designs, polished edits, and beautiful branded content made for real businesses.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <section id="services" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+      <SectionTitle
+        eyebrow="Our Services"
+        title="Creative solutions designed for your business"
+        text="We offer premium digital media services that help your business look more polished, more modern, and more attractive online."
+      />
+
+      <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service, index) => (
+          <div key={service.title} className="group rounded-[2rem] border border-[#f5d0fe] bg-white p-7 shadow-sm transition hover:-translate-y-1.5 hover:shadow-2xl">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#fae8ff] via-[#fdf2f8] to-[#ffedd5] text-lg font-black text-[#7c2d92] shadow-sm">
+              {index + 1}
+            </div>
+            <h3 className="mt-5 text-2xl font-black text-slate-900">{service.title}</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600">{service.desc}</p>
+            <div className="mt-5 text-sm font-bold text-[#db2777] transition group-hover:translate-x-1">Business-ready service →</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PortfolioSection() {
+  return (
+    <section id="portfolio" className="bg-white">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-[1fr,1.4fr] lg:items-end">
+          <div>
+            <div className="text-sm font-black uppercase tracking-[0.32em] text-[#7c2d92]">Portfolio</div>
+            <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Work that looks premium and performs beautifully</h2>
+            <p className="mt-4 text-lg text-slate-600">
+              We create visuals that are not only attractive, but also aligned with strong branding and business goals.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {portfolio.map((item) => (
+              <div key={item.title} className="rounded-[2rem] border border-[#fdf2f8] bg-gradient-to-b from-white to-[#fff7fb] p-6 shadow-md">
+                <div className="relative mb-5 h-44 overflow-hidden rounded-[1.5rem] shadow-inner">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent" />
+                  <div className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#7c2d92] shadow-sm">
+                    {item.category}
+                  </div>
+                </div>
+                <h3 className="text-xl font-black text-slate-900">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section id="about" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div className="rounded-[2rem] bg-gradient-to-br from-[#581c87] via-[#a21caf] to-[#c2410c] p-8 text-white shadow-[0_25px_80px_rgba(120,50,120,0.28)]">
+          <div className="text-sm font-black uppercase tracking-[0.32em] text-pink-100">About Us</div>
+          <h2 className="mt-4 text-4xl font-black tracking-tight md:text-5xl">A creative business committed to excellence and elegance</h2>
+          <p className="mt-5 text-base leading-8 text-pink-50/90">
+            TPEC — The Precious Elite Creation — offers premium creative media services for businesses that want their branding and content to feel beautiful, polished, and memorable. We focus on quality visuals that elevate your business presence.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
+              <div className="text-2xl font-black">9+</div>
+              <div className="mt-1 text-sm text-pink-100">Business Services</div>
+            </div>
+            <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
+              <div className="text-2xl font-black">Premium</div>
+              <div className="mt-1 text-sm text-pink-100">Luxury Style Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-6">
+          {testimonials.map((testimonial) => (
+            <div key={testimonial.name} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="text-lg font-black text-slate-900">{testimonial.name}</div>
+              <p className="mt-3 text-sm leading-7 text-slate-600">“{testimonial.text}”</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactSection() {
+  return (
+    <section id="contact" className="bg-gradient-to-br from-[#7c2d92] via-[#be185d] to-[#c2410c] text-white">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr,0.9fr]">
+          <div>
+            <div className="text-sm font-black uppercase tracking-[0.32em] text-pink-100">Contact</div>
+            <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Let’s create something beautiful for your business</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-pink-50">
+              Reach out today for premium flyer design, video editing, content creation, and other creative media services for your brand or business.
+            </p>
+
+            <div className="mt-8 space-y-4 text-base">
+              <div><span className="font-black">Phone:</span> 08113631344</div>
+              <div><span className="font-black">Email:</span> thepreciouselitecreations@gmail.com</div>
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] bg-white/10 p-6 shadow-xl backdrop-blur">
+            <div className="grid gap-4">
+              <input className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-pink-100/70 outline-none" placeholder="Your name" />
+              <input className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-pink-100/70 outline-none" placeholder="Your email" />
+              <textarea className="min-h-[140px] rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-pink-100/70 outline-none" placeholder="Tell us about your business needs" />
+              <button className="rounded-2xl bg-white px-5 py-3 text-sm font-black text-[#7c2d92] transition hover:bg-pink-50">
+                Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-[#f5d0fe] bg-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-600 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+        <div>
+          <span className="font-black text-[#7c2d92]">TPEC</span> — The Precious Elite Creation
+        </div>
+        <div className="flex flex-wrap gap-5">
+          {navItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="transition hover:text-[#7c2d92]">
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function TPECWebsite() {
+  return (
+    <div className="min-h-screen bg-[#fffaf8] text-slate-900">
+      <Navbar />
+      <HeroSection />
+      <ServicesSection />
+      <PortfolioSection />
+      <AboutSection />
+      <ContactSection/>
+      <Footer/>
+    </div>
+  );
+}
